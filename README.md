@@ -6,7 +6,7 @@ Plugins and scripts for [Loon](https://nsloon.app) on iPhone and iPad. Each plug
 
 | Plugin | Description | Install |
 |---|---|---|
-| <img src="plugins/cmcc-checkin/icon.png" alt="" width="20" height="20"> [China Mobile Check-in](plugins/cmcc-checkin) | Daily check-in and points balance | [Install](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Frehuony%2Floon-kits%2Fmain%2Fplugins%2Fcmcc-checkin%2Fcmcc-checkin.lpx) |
+| <img src="plugins/cmcc-checkin/icon.png" alt="" width="20" height="20"> [China Mobile Check-in](plugins/cmcc-checkin)<br><sub>Loon 3.5.1(988), iOS 15</sub> | Daily check-in, prize claim and points balance | [Install](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Frehuony%2Floon-kits%2Fmain%2Fplugins%2Fcmcc-checkin%2Fcmcc-checkin.lpx) |
 
 Install links open Loon on an iPhone or iPad. Each plugin's README covers first-run setup, arguments and what has been verified.
 

@@ -153,7 +153,7 @@ Only the listed hosts are decrypted, and only for them do Rewrite and HTTP Scrip
 | Configuration | `$config.getConfig()`, `setSelectPolicy(group, policy)`, `getSubPolicies(group, cb)`, `getSelectedPolicy(group)`, `setRunningModel(0\|1\|2)` | `getConfig` returns a JSON string with fields such as `ssid`, `running_model` and `all_policy_groups` |
 | Storage | `$persistentStore.read(key)`, `write(value, key)` | Values are strings; `write(undefined, key)` deletes one key; `remove()` clears the data of every script |
 | Notification | `$notification.post(title, subtitle, body, {openUrl, mediaUrl, clipboard}, delayMs)` | `mediaUrl` accepts a URL, a data URI or plain Base64 |
-| HTTP | `$httpClient.get/post/put/delete/head/options/patch(opts, (err, resp, data) => {})` | Options: `timeout` (ms, default 5000), `headers`, `body`, `body-base64`, `node` (a node or policy group), `binary-mode`, `auto-redirect`, `auto-cookie`, `insecure`, `alpn` |
+| HTTP | `$httpClient.get/post/put/delete/head/options/patch(opts, (err, resp, data) => {})` | Options: `timeout` (ms, default 5000), `headers`, `body`, `body-base64`, `node` (a node or policy group), `binary-mode`, `auto-redirect` (on by default), `auto-cookie` (on by default; keeps and resends cookies within one script run), `insecure` (on by default: untrusted certificates are accepted, so turn it off when sending credentials), `alpn` |
 | Utilities | `$utils.geoip/ipasn/ipaso(ip)`, `$utils.gzip/ungzip(Uint8Array)` | Synchronous; throw on failure |
 | Crypto | `$crypto.aes.encrypt/decrypt(data, {mode, key, iv, padding, aad, tag})` | ecb, cbc, ctr and gcm; the GCM tag is returned separately |
 | DNS | `$dns.query({domain, protocol, server, timeout}, cb)` | Queries A and AAAA together; errors are `{code, message}` |

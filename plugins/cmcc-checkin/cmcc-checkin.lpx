@@ -1,6 +1,6 @@
 #!name = China Mobile Check-in
-#!desc = Checks in daily on the China Mobile app's 签到赢好礼 page and reports your points. First run: close the China Mobile app from the app switcher and reopen it, then check in once by hand on 签到赢好礼. After the notifications Login credentials saved and Check-in ID saved, turn off Capture credentials.
-#!author = MaYIHEI, rehuony
+#!desc = Checks in daily on the China Mobile app's 签到有礼 page, claims the prize and reports your points. First run: close the China Mobile app from the app switcher, reopen it and log in. After the notification Login credentials saved, turn off Capture credentials. Prizes land in 我的卡券, where you use them yourself.
+#!author = rehuony
 #!homepage = https://github.com/rehuony/loon-kits/tree/main/plugins/cmcc-checkin
 #!icon = https://raw.githubusercontent.com/rehuony/loon-kits/main/plugins/cmcc-checkin/icon.png
 #!openUrl = https://apps.apple.com/app/id583700738
@@ -8,19 +8,17 @@
 #!system = iOS,iPadOS
 #!system_version = 15
 #!loon_version = 3.5.1(988)
-#!date = 2026-12-21
+#!date = 2026-12-23
 
 [Argument]
-captureEnabled = switch,true,tag=Capture credentials,desc=Turn off once the login credentials and check-in ID are saved
+captureEnabled = switch,true,tag=Capture credentials,desc=Turn off once the login credentials are saved
 cronExpression = input,"20 8 * * *",tag=Check-in time,desc=Cron expression (default 8:20 every day)
 debug = switch,false,tag=Debug log,desc=Write each endpoint's return code to the script log
 
 [Script]
-request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(?:onekey|randcode)login\/autoLogin/i then script("https://raw.githubusercontent.com/rehuony/loon-kits/main/plugins/cmcc-checkin/scripts/cmcc-checkin.js", {${debug}}) with enable=${captureEnabled}, tag="China Mobile login credentials", requires_body=true
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(?:onekey|randcode)login\/(?:autoLogin|fingerprintLogin)/i then script("https://raw.githubusercontent.com/rehuony/loon-kits/main/plugins/cmcc-checkin/scripts/cmcc-checkin.js", {${debug}}) with enable=${captureEnabled}, tag="China Mobile login credentials", requires_body=true
 
-request if ${url} ~= /^https:\/\/h5\.bj\.10086\.cn\/ActSignIn2023\/doPrize/i then script("https://raw.githubusercontent.com/rehuony/loon-kits/main/plugins/cmcc-checkin/scripts/cmcc-checkin.js", {${debug}}) with enable=${captureEnabled}, tag="China Mobile check-in ID"
-
-cron ${cronExpression} then script("https://raw.githubusercontent.com/rehuony/loon-kits/main/plugins/cmcc-checkin/scripts/cmcc-checkin.js", {${debug}}) with tag="China Mobile check-in", timeout=120
+cron ${cronExpression} then script("https://raw.githubusercontent.com/rehuony/loon-kits/main/plugins/cmcc-checkin/scripts/cmcc-checkin.js", {${debug}}) with tag="China Mobile check-in"
 
 [MitM]
-hostname = client.app.coc.10086.cn, h5.bj.10086.cn
+hostname = client.app.coc.10086.cn
